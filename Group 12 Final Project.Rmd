@@ -7,6 +7,6 @@ output: pdf_document
 
 ```{r}
 
-Group12
+head(Group12)
 
 ```
