@@ -5,8 +5,14 @@ date: "2026-12-08"
 output: pdf_document
 ---
 
+```{r echo = FALSE, warning=FALSE, message=FALSE}
+
+library(readxl)
+Group12 <- read_excel("C:/Users/britt/Downloads/Group12.xlsx")
+```
+
 ```{r}
 
-head(Group12)
+Group12
 
 ```
