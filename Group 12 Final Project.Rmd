@@ -1,6 +1,6 @@
 ---
 title: "STAT 3301 - Group 12 Final Project"
-author: "Brittany Arias Medina, Ataanna Kapoor, Parker Reed"
+author: "Brittany Arias Medina, Ayaanna Kapoor, Parker Reed"
 date: "2026-12-08"
 output: pdf_document
 ---
