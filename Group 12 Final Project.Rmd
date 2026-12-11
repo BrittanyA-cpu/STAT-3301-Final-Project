@@ -6,13 +6,79 @@ output: pdf_document
 ---
 
 ```{r echo = FALSE, warning=FALSE, message=FALSE}
-
+library(ggplot2)
+library(dplyr)
 library(readxl)
 Group12 <- read_excel("C:/Users/britt/Downloads/Group12.xlsx")
 ```
 
 ```{r}
-
 Group12
+
+Group12$sex <- as.factor(Group12$sex)
+Group12$region <- as.factor(Group12$region)
+Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
+
+head(Group12)
+# graphs/plots for single variables
+hist(Group12$age, breaks=20, 
+     xlab="Age",
+     ylab="Number",
+     main="Histogram of Age")
+hist(Group12$bmi, breaks=15,
+     xlab="Body Mass Index",
+     ylab="Number",
+     main="Histogram of Body Mass Index")
+hist(Group12$charges, breaks=15, 
+     xlab="Charges Paid on Policy",
+     ylab="Number",
+     main="Histogram of Charges")
+
+hist(log(Group12$charges), breaks=10, 
+     xlab="Charges Paid on Policy",
+     ylab="Number",
+     main="Histogram of Charges")
+
+ggplot(Group12, aes(x=factor(smoker), fill=factor(smoker)))+
+  geom_bar()+
+  labs(
+    x="Smoking Status",
+    y="Count"
+  )+
+  scale_fill_discrete(labels=c("No","Yes"))
+
+ggplot(Group12, aes(x=Group12$region))+
+  geom_bar(fill="chocolate4")
+
+ggplot(Group12, aes(x=Group12$children))+
+  geom_bar(fill="chocolate4")
+
+# graphs/plots for multiple variables
+
+plot(Group12$age, Group12$charges, pch=16)
+ggplot(data=Group12, aes(x=age, y=charges, col=smoker))+
+  geom_point() +
+  labs(
+    x="Age",
+    y="Charges",
+    title="Age vs. Charges by Smoking Status")
+
+plot(Group12$bmi, Group12$charges, pch=16)
+ggplot(data=Group12, aes(x=bmi, y=charges, col=smoker))+
+  geom_point() +
+  labs(
+    x="Body Mass Index",
+    y="Charges",
+    title="BMI vs. Charges by Smoking Status")
+
+boxplot(Group12$charges ~ Group12$sex, pch=16)
+
+boxplot(Group12$charges ~ Group12$smoker, pch=16)
+
+plot(Group12$age, Group12$charges, pch=16)
+abline(lm(charges ~ age, data=Group12,
+          subset=smoker=="1"), col="brown", lwd=2)
+abline(lm(charges ~ age, data=Group12,
+          subset=smoker=="0"), col="cornflowerblue", lwd=2)
 
 ```
