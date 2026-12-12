@@ -144,8 +144,6 @@ AIC(m4)
 ## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity, so m3 should be a good model to start with. 
 
 final <- step(m3, direction = "both")
-
-
-
+## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and it includes less factors 
 ```
 
