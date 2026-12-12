@@ -21,7 +21,6 @@ Our data consists of 200 insurance customers across four U.S. regions. Before bu
 Group12$sex <- as.factor(Group12$sex)
 Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
-
 ```
 
 ```{r  error=FALSE, fig.height=4.5, fig.width=6}
@@ -107,12 +106,46 @@ There is a very noticeable difference between the slope of each of the trend lin
 # Model Selection
 
 ```{r}
-
 ## TEMPORARY TRYING TO FIGURE OUT WHAT TO DO
-
-
 m <- lm(charges ~ age + sex + bmi + children + smoker + region, data = Group12)
-final <- step(m, direction = "both")
+
+m2 <- lm(charges ~ age + sex + bmi + children + smoker + region + age:smoker, data = Group12)
+
+## Smoking and age appeared to have a relationship, older smokers paid more relative to older non-smokers
+
+m3 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker, data = Group12)
+
+## BMI and smoking appeared to have a relationship, there was a great difference in medical charges by smoking status at the same BMI
+
+m4 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker + age:smoker, data = Group12)
+# Model with both interactions
+
+## Compare full model with age:smoker interaction
+anova(m, m2)
+
+## Compare full model with bmi:smoker interaction
+anova(m, m3)
+
+## m3, the model including the bmi:smoker interaction greatly reduces the RSS over the original model
+
+# Compare full model with the model including both interactions
+anova(m, m4)
+
+## Compare m2 with the model including both interactions
+anova(m2, m4)
+
+## Compare m2 with the model including both interactions
+anova(m3, m4)
+
+AIC(m)
+AIC(m2)
+AIC(m3)
+AIC(m4)
+## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity, so m3 should be a good model to start with. 
+
+final <- step(m3, direction = "both")
+
+
 
 ```
 
