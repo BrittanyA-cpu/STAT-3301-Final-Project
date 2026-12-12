@@ -9,17 +9,59 @@ output: pdf_document
 library(ggplot2)
 library(dplyr)
 library(readxl)
+library(GGally)
 Group12 <- read_excel("C:/Users/britt/Downloads/Group12.xlsx")
 ```
 
-```{r}
-Group12
 
+Our data consists of 200 insurance customers across four U.S. regions. Before building a regression model to determine which factors affect medical costs for policyholders, we must first explore the data to analyze individual variable distribution and to see how theses factors relate to one another. In this analysis, the response variable is charges, which measures the charges paid on the policy in the previous year. The factors in the data consist of policy ID (Index), age of the primary policyholder (years), sex of the primary policy holder (male/feamle), primary policyholder's BMI (BMI), number of children under the policy (Children), whether the policyholder is a smoker (yes/no), and the region the policy holder lives in (southwest, southeast, northwest, southwest).
+
+```{r echo = FALSE, warning=FALSE, message=FALSE}
 Group12$sex <- as.factor(Group12$sex)
 Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
 
-head(Group12)
+```
+
+```{r  error=FALSE, fig.height=4.5, fig.width=6}
+ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
+  theme(axis.text.x = element_text(angle = 45))
+```
+
+Figure 1: Pairwise scatter-plots, density distributions, and correlations for age, BMI, number of children, and medical charges from the prior year.
+
+Looking along the diagonal of figure 1 tells us about the factors themselves. Policy holder age is fairly even distributed, with tthe ages not skewing to one side particularly, BMI has a symmetric bell curve centered around 30, children is right-skewed, smoker has more data points at 0 (non-smoker) than at 1 (smoker), amd charges is also right-skewed with more charges falling around the 5,000 to 10,000 range.
+
+Observing the correlation values in the upper right half of the table shows us that in our data set smoker has the strongest positive correlation to charges (0.782), along with age (0.312), and BMI (0.232). None of the factors have a particularly high correlation to one another with the highest being BMI and age (0.242) so collinearity between the factors is not a concern. The scatter plots on the bottom left side of the table helps visualize the correlation values better. 
+
+```{r echo = FALSE, warning=FALSE, message=FALSE}
+## TEMPORARY ANALYZING SEX AND REGION
+
+par(mfrow = c(1,2), mar = c(6, 4, 3, 1))
+
+boxplot(charges ~ sex, data= Group12, xlab = "Sex", lab = "Medical Charges (USD)", main = "Charges by Sex", col = c("pink", "lightblue"))
+
+boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)", main = "Charges by Region", names = c("NE", "NW", "SE", "SW"), cex.axis = .8)
+
+```
+Figure 2 & 3: Figure 2 shows a box plot between charges and Sex. Figure 3 shows a box plot between charges and region
+
+As for sex and region, there is a fairly even distribution within the sample with 101 females and 99 males, and 48 in northeast, 55 in northwest, 55 in southeast, and 42 in southwest. There are similar distribution of medical charges across each subgroup.
+
+# Model Selection
+
+```{r}
+
+## TEMPORARY TRYING TO FIGURE OUT WHAT TO DO
+
+
+m <- lm(charges ~ age + sex + bmi + children + smoker + region, data = Group12)
+final <- step(m, direction = "both")
+
+
+```
+
+```{r}
 # graphs/plots for single variables
 hist(Group12$age, breaks=20, 
      xlab="Age",
