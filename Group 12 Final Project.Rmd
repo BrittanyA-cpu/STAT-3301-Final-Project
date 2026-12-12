@@ -10,8 +10,8 @@ library(ggplot2)
 library(dplyr)
 library(readxl)
 library(GGally)
-Group12 <- read_excel("C:/Users/britt/Downloads/Group12.xlsx")
-Group12 <- read_excel("/Users/parkersmacbook/Downloads/Group12.xlsx")
+Group12 <- read_excel("Group12.xlsx")
+
 ```
 
 
