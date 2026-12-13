@@ -3,6 +3,9 @@ title: "STAT 3301 - Group 12 Final Project"
 author: "Brittany Arias Medina, Ayaanna Kapoor, Parker Reed"
 date: "2026-12-08"
 output: pdf_document
+header-includes:
+  - \usepackage{setspace}
+  - \doublespacing
 ---
 
 ```{r echo = FALSE, warning=FALSE, message=FALSE}
@@ -23,7 +26,7 @@ Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
 ```
 
-```{r  error=FALSE, fig.height=4.5, fig.width=6}
+```{r  error=FALSE, fig.height=4, fig.width=6, echo=FALSE}
 ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
 ```
@@ -44,11 +47,12 @@ boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD
 boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)", main = "Charges by Region", names = c("NE", "NW", "SE", "SW"), cex.axis = .8)
 
 ```
-Figure 2 & 3: Figure 2 shows a box plot between charges and Sex. Figure 3 shows a box plot between charges and region
+
+Figure 2: Side by side boxplots of medical charges by sex (left) and region (right).
 
 As for sex and region, there is a fairly even distribution within the sample with 101 females and 99 males, and 48 in northeast, 55 in northwest, 55 in southeast, and 42 in southwest. There are similar distribution of medical charges across each subgroup.
 
-```{r echo = FALSE, warning=FALSE, message=FALSE}
+```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig.height=3}
 ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c("No", "Yes"))))+
   geom_boxplot() +
   scale_fill_manual(values=c("steelblue", "tan"))+
@@ -59,11 +63,12 @@ ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c(
     fill="Smoking Status"
   )
 ```
-Figure 4 shows a boxplot between medical charges and smoking status. 
+
+Figure 3: shows a boxplot between medical charges and smoking status. 
 
 There are 157 non-smokers who were included in the dataset, and only 43 smokers. So there is not an even distribution. The plot shows that the mean medical charges for smokers was much higher, and the standard deviation was also greater (which could be because there were many less smokers than non-smokers). The difference in means is around 27,500 dollars in medical charges. 
 
-```{r echo = FALSE, warning=FALSE, message=FALSE}
+```{r echo = FALSE, warning=FALSE, message=FALSE, fig.height=3, fig.width=6}
 ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
   geom_smooth(data=subset(Group12, smoker==0), 
@@ -79,11 +84,12 @@ ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "
     col="Smoker",
     title="Age vs. Medical Charges by Smoking Status")
 ```
-Figure 5 shows a scatterplot between age and medical charges, separated by smoking status. Trend lines were included to analyze if there is a difference in charges by smoking status.
+
+Figure 4: shows a scatterplot between age and medical charges, separated by smoking status. Trend lines were included to analyze if there is a difference in charges by smoking status.
 
 We observe that there is an increase in charges by age, regardless of smoking status. There is also a noticeable difference in medical charges for smokers and non-smokers, where smokers are paying much more at the same age as non-smokers. The trend line for smokers also appears to have a greater slope, so as smokers age, they are paying proportionally more than their non-smoking counterparts. 
 
-```{r echo = FALSE, warning=FALSE, message=FALSE}
+```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig.height=4}
 ggplot(data=Group12, aes(x=bmi, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
   geom_smooth(data=subset(Group12, smoker==0), 
@@ -99,7 +105,8 @@ ggplot(data=Group12, aes(x=bmi, y=charges, col=factor(smoker, labels = c("No", "
     col="Smoker",
     title="BMI vs. Medical Charges by Smoking Status")
 ```
-Figure 6 analyzes BMI and medical charges by smoking status. Trend lines were included to determine if there is a difference in medical charges by BMI, depending on smoking status.
+
+Figure 5: analyzes BMI and medical charges by smoking status. Trend lines were included to determine if there is a difference in medical charges by BMI, depending on smoking status.
 
 There is a very noticeable difference between the slope of each of the trend lines. As BMI increases, the medical charges for smokers increase greatly, where for non-smokers they are relatively consistent. At a BMI of around 35, smokers pay a rate of roughly 40,000 dollars, and non-smokers pay around 10,000 dollars. 
 
