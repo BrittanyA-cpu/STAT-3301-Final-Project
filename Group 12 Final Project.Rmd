@@ -13,7 +13,7 @@ library(ggplot2)
 library(dplyr)
 library(readxl)
 library(GGally)
-<<<<<<< HEAD
+
 Group12 <- read_excel("C:/Users/britt/Downloads/Group12.xlsx")
 Group12 <- read_excel("/Users/parkersmacbook/Downloads/Group12.xlsx")
 Group12 <- read_excel("C:/Users/ayaan/OneDrive/Documents/STAT3301/Group12.xlsx")
@@ -23,10 +23,6 @@ head(Group12)
 summary(Group12)
 # number of observations and variables
 dim(Group12)
-=======
-Group12 <- read_excel("Group12.xlsx")
-
->>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
 ```
 Our data consists of 200 insurance customers across four U.S. regions. Before building a regression model to determine which factors affect medical costs for policyholders, we must first explore the data to analyze individual variable distribution and to see how these factors relate to one another. In this analysis, the response variable is charges, which measures the charges paid on the policy in the previous year. The factors in the data consist of policy ID (Index), age of the primary policyholder (years), sex of the primary policy holder (male/female), primary policyholder's BMI (BMI), number of children under the policy (children), whether the policyholder is a smoker (yes/no), and the region the policy holder lives in (southwest, southeast, northwest, northeast).
 
@@ -37,10 +33,7 @@ Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
 ```
 
 <<<<<<< HEAD
-```{r  error=FALSE, fig.height=4.5, fig.width=6, fig.cap="Scatterplot matrix of subset of policyholder factors."} 
-=======
-```{r  error=FALSE, fig.height=4, fig.width=6, echo=FALSE}
->>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
+```{r  error=FALSE, fig.height=4.5, fig.width=6, echo=FALSE, fig.cap="Scatterplot matrix of subset of policyholder factors."} 
 ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
 ```
@@ -63,7 +56,6 @@ boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charg
 ```
 <<<<<<< HEAD
 Figures 2 & 3: Figure 2 shows a boxplot between Charges and Sex. Figure 3 shows a boxplot between Charges and Region
-=======
 
 Figure 2: Side by side boxplots of medical charges by sex (left) and region (right).
 >>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
@@ -71,10 +63,8 @@ Figure 2: Side by side boxplots of medical charges by sex (left) and region (rig
 As for sex and region, there is a fairly even distribution within the sample with 101 females and 99 males, and 48 in northeast, 55 in northwest, 55 in southeast, and 42 in southwest. There are similar distribution of medical charges across each subgroup, therefore they do not appear to be significant contributors to the model strictly based on the visualizations.
 
 <<<<<<< HEAD
-```{r echo = FALSE, warning=FALSE, message=FALSE, fig.cap="Boxplot comparison of medical charges against smoking status."}
-=======
-```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig.height=3}
->>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
+```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig,height=3, fig.cap="Boxplot comparison of medical charges against smoking status."}
+
 ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c("No", "Yes"))))+
   geom_boxplot() +
   scale_fill_manual(values=c("steelblue", "tan"))+
@@ -91,10 +81,8 @@ Figure 3: shows a boxplot between medical charges and smoking status.
 There are 157 non-smokers who were included in the dataset, and only 43 smokers. So there is not an even distribution. The plot shows that the mean medical charges for smokers was much higher, and the standard deviation was also greater (which could be because there were many less smokers than non-smokers). The difference in means is around 27,500 dollars in medical charges. 
 
 <<<<<<< HEAD
-```{r echo = FALSE, warning=FALSE, message=FALSE, fig.cap="Scatterplot of medical charges against age, grouped by smoking status."}
-=======
-```{r echo = FALSE, warning=FALSE, message=FALSE, fig.height=3, fig.width=6}
->>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
+```{r echo = FALSE, warning=FALSE, message=FALSE, fig.height=3, fig.width=6, fig.cap="Scatterplot of medical charges against age, grouped by smoking status."}
+
 ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
   geom_smooth(data=subset(Group12, smoker==0), 
@@ -115,11 +103,8 @@ Figure 4: shows a scatterplot between age and medical charges, separated by smok
 
 We observe that there is an increase in charges by age, regardless of smoking status. There is also a noticeable difference in medical charges for smokers and non-smokers, where smokers are paying much more at the same age as non-smokers. The trend line for smokers also appears to have a greater slope, so as smokers age, they are paying proportionally more than their non-smoking counterparts. 
 
-<<<<<<< HEAD
-```{r echo = FALSE, warning=FALSE, message=FALSE, fig.cap="Scatterplot of medical charges against body mass index (BMI), grouped by smoking status."}
-=======
-```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig.height=4}
->>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
+```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig.height=4, fig.cap="Scatterplot of medical charges against body mass index (BMI), grouped by smoking status."}
+
 ggplot(data=Group12, aes(x=bmi, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
   geom_smooth(data=subset(Group12, smoker==0), 
