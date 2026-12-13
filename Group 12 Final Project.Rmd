@@ -168,7 +168,7 @@ To identify a model that predicts medical costs accurately, we evaluated four ca
 
 As shown in Table 1, which summarizes the results of the model comparison, model 3, where bmi:smoker was added to the main model, has a reduced RSS compared to the main model and achieves the lowest AIC. However, When adding the age:smoker interaction to model 3, there was not a significant change in the RSS compared to model 3, and the AIC worsened, increasing to 3983.1. Additionally, running an ANOVA test on model 3 and model 4 results in a p-value of 0.592. This indicates that the age:smoker interaction does not provide a statistically significant improvement over model 3, and the term should not be included. 
 
-Then, starting from model 3, we applied bidirectional stepwise selection on the model. This removed children, region, and sex from the model, as removing these variables lowered the AIC. 
+Then, starting from model 3, we applied bidirectional stepwise selection on the model. This removed children, region, and sex from the model, since removing these variables lowered the AIC. 
 
 The stepwise selection process allowed us to develop a simplified model that retains only the variables that meaningfully contribute to explaining medical charges. This helps an actuary narrow down the many possible factors that can impact a policyholder's health and medical expenses, focusing on those that are most relevant to the individuals in this dataset.
 
@@ -179,51 +179,147 @@ Y_i = \beta_0 + \beta_1 Age_i + \beta_2 BMI_i + \beta_3 Smoker_i + \beta_4 (BMI_
 $$
 We include age, BMI, smoking status, and the interaction between BMI and smoking status. Since smoking status can only hold values of 0 or 1, it allows us to adjust the model more specifically depending on whether an individual is a smoker or not. Depending on the smoking status of a person, the relationship will be different between their medical charges and their BMI. 
 
-This interaction is important to the model as it considers the differences in how BMI affects medical charges for smokers and non-smokers. For non-smokers, the effect of BMI is sufficiently represented by the BMI coefficient, whereas for smokers, is it represented by the inclusion of the interaction coefficient. This accounts for the higher medical charges observed among smokers as their BMI increases and prevents the assumption that BMI has the same effect on every policyholder. Furthermore, also the interaction between age and smoking status may have added unnecessary complexity to the model, our exploratory data analysis did show a main effect of age on medical charges regardless of smoking status. Therefore, the term contributes significantly to the model, which is expected, as older individuals may generally require more medical care.
+This interaction is important to the model as it considers the differences in how BMI affects medical charges for smokers and non-smokers. For non-smokers, the effect of BMI is sufficiently represented by the BMI coefficient, whereas for smokers, is it represented by the inclusion of the interaction coefficient. This accounts for the higher medical charges observed among smokers as their BMI increases and prevents the assumption that BMI has the same effect on every policyholder. Furthermore, although the interaction between age and smoking status may have added unnecessary complexity to the model, our exploratory data analysis did show a main effect of age on medical charges regardless of smoking status. Therefore, the term contributes significantly to the model, which is expected, as older individuals may generally require more medical care.
 
 # Model fit and diagnostics
-```{r}
+```{r, echo=FALSE}
 par(mfrow=c(2,2))
 plot(mFinal)
-summary(mFinal)
 ```
 From these plots, we notice that the residuals vs. the fitted values do not have an entirely random distribution around 0. At the lower numbers for charges, there are many points that lie on/near the line, and as the charges increase the residuals become more spread out.
 
 The Q-Q plot indicates that there is a potential violation of our assumption of normality of the residuals, as there is a pretty strong deviation from the line in the upper tail. This suggests that our final model may underestimate values for someone with high medical charges for different reasons than age/bmi/smoking.  
+```{r, echo=FALSE}
+summary(mFinal)
+```
 
 # Interpretation of results
-In addition to the diagnostic plots, we can evaluate how well our model fits the data using R-squared values from the summary results of mFinal. Our model produced an R-squared of 0.8439, conveying that approximately 84.39% of the variation in medical charges is explained by the explanatory variables included in the model. For further context, the residual standard error of the model is \$4,958, representing the typical distance between the observed medical charges and the values predicted by our regression model. Additionally, the overall F-test resulted in $p < 0.001$, indicating that model is statistically significant for the context overall.
+In addition to the diagnostic plots, we can evaluate how well our model fits the data using R-squared values from the summary results of mFinal. Our model produced an R-squared of 0.8439, conveying that approximately 84.39% of the variation in medical charges is explained by the predictors included in the model. For further context, the residual standard error of the model is \$4,958, representing the typical distance between the observed medical charges and the values predicted by our regression model. Additionally, the F-test resulted in $p < 0.001$, indicating that model is statistically significant for the context overall.
 
-In particular, the coefficient estimates from the summary output provide insight into the contributions of each variable. The intercept coefficient representing medical charges is -\$2,495.95 when all predictors are zero, which is not particularly insightful for this scenario, since a policyholder at zero years of age and a BMI of zero is not represented by the data. The age coefficient is 272.36, meaning that for every additional year of age, medical charges are expected to increase by approximately \$272.36 for policyholders. If we set a significance level of $\alpha=0.001$, $p < \alpha$ for the age coefficient suggests that age contributes to medical charges, after accounting for BMI and smoking status. The BMI coefficient is 11.60, representing an \$11.60 increase in charges for each unit increase in BMI, holding other factors constant. This coefficient is statistically insignificant, as the p-value is 0.860, indicating that there is insufficient evidence of an effect of BMI on medical charges for non-smokers, although there may be an effect for on charges for smokers. The coefficient for the binary variable, smoker, is -\$22,796.45, which represents the difference in medical expenses between smokers and non-smokers when BMI is zero, which is again not a particularly helpful metric for an actuary. Hence, we consider the interaction coefficient between BMI and smoking status. The bmi:smoker interaction coefficient is 1,508.34, where for each unit increase in BMI, the expected increase in medical charges is around \$1,508.34 greater for smokers than for non-smokers. The interaction coefficient is statistically significant, with $p < \alpha$.
+In particular, the coefficient estimates from the summary output quantify the contribution of each variable. The intercept coefficient representing medical charges is -2,495.95 when all predictors are zero, which is not particularly insightful for this scenario, since a policyholder at zero years of age and a BMI of zero is not represented by the data. The age coefficient is 272.36, meaning that for every additional year of age, medical charges are expected to increase by approximately \$272.36 for policyholders. If we set a significance level of $\alpha=0.001$, $p < \alpha$ for the age coefficient suggests that age contributes to medical charges, after accounting for BMI and smoking status. The BMI coefficient is 11.60, representing an \$11.60 increase in charges for each unit increase in BMI, holding other factors constant. This coefficient is statistically insignificant, as the p-value is 0.860, indicating that there is insufficient evidence of an effect of BMI on medical charges for non-smokers. Although, there may be an effect on charges for smokers. The coefficient for the binary variable, smoker, is -22,796.45, which represents the difference in medical expenses between smokers and non-smokers when BMI is zero, which is not a particularly helpful metric for an actuary. Hence, we consider the interaction coefficient between BMI and smoking status. The bmi:smoker interaction coefficient is 1,508.34, where for each unit increase in BMI, the expected increase in medical charges is around \$1,508.34 greater for smokers than for non-smokers. The interaction coefficient is statistically significant, with $p < \alpha$.
 
 The smoking coefficient can be easily interpreted by isolating $-22796.45(Smoker)+1508.34(BMI*Smoker)$ from the predictive model and substituting smoking status and BMI to understand the true difference between medical charges for smokers and non-smokers.
 
-Overall, the summary results provide evidence of a strong positive association between age and medical charges regardless of other factors. It also suggests less evidence of a BMI main effect on medical charges of non-smokers, however, the bmi:smoker interaction appears statistically significant.
+Overall, the summary results provide evidence of a strong positive association between age and medical charges regardless of other factors. It also suggests less evidence of a BMI main effect on medical charges for non-smokers, however, the bmi:smoker interaction appears statistically significant.
 
 # Actuary question
-Based on this evidence, increased premiums for smokers may be supported by the data. The medical charges from the prior year provide evidence that smoking status has a statistically significant relationship with medical charges. The interaction between BMI and smoking status has a coefficient of 1,508.34, suggesting that medical charges have historically increased more with BMI for smokers than for non-smokers. The variables included in the model point toward higher medical expenses for smokers compared to non-smokers, which could support higher premiums. However, the data this model is based on only consists of 200 observations from one year and considers a limited number of factors. Thus, while the regression model suggests a positive association between smoking status and higher medical charges, ultimately, higher premiums could only be justified with a larger sample size spanning more years, as well as a more comprehensive dataset including other health factors, anticipated cost of insurance, or additional evidence that smokers require more medical care and therefore generate higher costs for insurance companies.
+Based on this evidence, increased premiums for smokers may be supported by the data. The medical charges from the prior year provide evidence that smoking status has a statistically significant relationship with medical charges. The interaction between BMI and smoking status has a coefficient of 1,508.34, suggesting that medical charges have historically increased more with BMI for smokers than for non-smokers. The variables included in the model point toward higher medical expenses for smokers compared to non-smokers, which could support higher premiums. However, the data this model is based on only consists of 200 observations from one year and considers a limited number of factors. Thus, while the regression model suggests a positive association between smoking status and higher medical charges, ultimately, higher premiums could only be justified with a larger sample size spanning more years, as well as a more comprehensive dataset including other health factors, anticipated medical expenses, or additional evidence that smokers require more medical care and therefore generate higher costs for insurance companies.
 
 # Prediction for new customer
-```{r}
+```{r, echo=FALSE}
 newdata <- data.frame("age"=45, "children"=2,
 "bmi"=33.0, "smoker"=1, "region"="northeast")
 prediction <- predict(mFinal, newdata, interval="confidence")
 prediction
 ```
-Using our regression model, we predict a new customer with characteristics: age 45, sex male, 2 children, BMI 33.0, smoker, in the northeast region, would be charged \$37,121.65.
+Using our regression model, we predict that a new customer with characteristics: age 45, sex male, 2 children, BMI 33.0, smoker, in the northeast region, would be charged \$37,121.65.
 
 The lower and upper bounds of the result provide the interval that may contain the actual charge for a customer with these characteristics.
 
 To further support the regression model regarding the justification for higher premiums for smokers, we ran the predictive model using the same customer characteristics, although assuming a non-smoker status:
 
-```{r}
+```{r, echo=FALSE}
 newdata2 <- data.frame("age"=45, "children"=2,
 "bmi"=33.0, "smoker"=0, "region"="northeast")
 prediction2 <- predict(mFinal, newdata2, interval="prediction")
 prediction2
 ```
-According to the prediction model, this individual would be expected to have \$10,142.96 in medical charges, compared to \$37,121.65 for the same individual as a smoker.
+According to the prediction model, this individual would be expected to have \$10,142.96 in medical charges, compared to \$37,121.65 for with a smoking status.
 
+The regression and predictive models we derived depict the effects of age, BMI, and smoking status on medical expenses and support the evidence that they are significant to consider when estimating medical expenses for policyholders, with an emphasis on the impact of smoking on health.
 
+# Appendix
 
+```{r, echo=TRUE, results='hide', message=FALSE, warning=FALSE}
+# Set predictors as factors
+Group12$sex <- as.factor(Group12$sex)
+Group12$region <- as.factor(Group12$region)
+Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
+# Pairwise plots
+ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
+  theme(axis.text.x = element_text(angle = 45))
+# Boxplots
+par(mfrow = c(1,2), mar = c(6, 4, 3, 1))
+boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD)", main = "Charges by Sex", col = c("pink", "lightblue"))
+boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)", main = "Charges by Region", names = c("NE", "NW", "SE", "SW"), cex.axis = .8)
+ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c("No", "Yes"))))+
+  geom_boxplot() +
+  scale_fill_manual(values=c("steelblue", "tan"))+
+  labs(
+    x="Smoking Status",
+    y="Medical Charges",
+    title="Medical Charges vs Smoking Status",
+    fill="Smoking Status")
+# Scatterplots
+ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
+  geom_point() +
+  geom_smooth(data=subset(Group12, smoker==0), 
+              method="lm", se=F,
+              color="blue4")+
+  geom_smooth(data=subset(Group12, smoker==1), 
+              method="lm", se=F,
+              color="saddlebrown")+
+  scale_color_manual(values=c("steelblue", "tan"))+
+  labs(
+    x="Age",
+    y="Medical Charges",
+    col="Smoker",
+    title="Medical Charges vs. Age by Smoking Status")
+ggplot(data=Group12, aes(x=bmi, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
+  geom_point() +
+  geom_smooth(data=subset(Group12, smoker==0), 
+              method="lm", se=F,
+              color="blue4")+
+  geom_smooth(data=subset(Group12, smoker==1), 
+              method="lm", se=F,
+              color="saddlebrown")+
+  scale_color_manual(values=c("steelblue", "tan"))+
+  labs(
+    x="Body Mass Index",
+    y="Medical Charges",
+    col="Smoker",
+    title="Medical Charges vs. BMI by Smoking Status")
+# Model Selection
+m <- lm(charges ~ age + sex + bmi + children + smoker + region, data = Group12)
+m2 <- lm(charges ~ age + sex + bmi + children + smoker + region + age:smoker, data = Group12)
+## Smoking and age appeared to have a relationship, older smokers paid more relative to older non-smokers
+m3 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker, data = Group12)
+## BMI and smoking appeared to have a relationship, there was a great difference in medical charges by smoking status at the same BMI
+m4 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker + age:smoker, data = Group12)
+# Model with both interactions
+## Compare full model with age:smoker interaction
+anova(m, m2)
+## Compare full model with bmi:smoker interaction
+anova(m, m3)
+## m3, the model including the bmi:smoker interaction greatly reduces the RSS over the original model
+# Compare full model with the model including both interactions
+anova(m, m4)
+## Compare m2 with the model including both interactions
+anova(m2, m4)
+## Compare m2 with the model including both interactions
+anova(m3, m4)
+AIC(m)
+AIC(m2)
+AIC(m3)
+AIC(m4)
+## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity, so m3 should be a good model to start with. 
+final <- step(m3, direction = "both")
+## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and it includes less factors
+mFinal <- lm(charges ~ age+bmi+smoker+bmi:smoker, data=Group12)
+# Model Fit & Diagnostics
+par(mfrow=c(2,2))
+plot(mFinal)
+# Summary
+summary(mFinal)
+# Prediction
+newdata <- data.frame("age"=45, "children"=2,
+"bmi"=33.0, "smoker"=1, "region"="northeast")
+prediction <- predict(mFinal, newdata, interval="confidence")
+prediction
+# Prediction.2
+newdata2 <- data.frame("age"=45, "children"=2,
+"bmi"=33.0, "smoker"=0, "region"="northeast")
+prediction2 <- predict(mFinal, newdata2, interval="prediction")
+prediction2
+```
 
