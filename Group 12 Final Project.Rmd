@@ -125,6 +125,7 @@ m3 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker, da
 ## BMI and smoking appeared to have a relationship, there was a great difference in medical charges by smoking status at the same BMI
 
 m4 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker + age:smoker, data = Group12)
+
 # Model with both interactions
 
 ## Compare full model with age:smoker interaction
@@ -148,9 +149,11 @@ AIC(m)
 AIC(m2)
 AIC(m3)
 AIC(m4)
+
 ## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity, so m3 should be a good model to start with. 
 
 final <- step(m3, direction = "both")
+mFinal <- lm(charges ~ age+bmi+smoker+bmi:smoker, data=Group12)
 ## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and it includes less factors 
 ```
 
@@ -163,9 +166,9 @@ To identify a model that predicts medical costs accurately, we evaluated four ca
 | Model 1 | Main effects only| 191  | 7129645454 | 4065.4 |
 | Model 2 | Main effects + age:smoker| 190 | 6798889361 | 4057.9 |
 | Model 3 | Main effects + bmi:smoker| 190 | 4637863157 | 3981.4 |
-| Model 4 | Main effects + age:smoker + bmi:smoker| 189 | 463079990 | 3983.1  |
+| Model 4 | Main effects + age:smoker + bmi:smoker| 189 | 4630799906 | 3983.1  |
 
-As shown in table 1 summarizing the result of model comparison, model 3 where bmi:smoker was added to the main model, has a reduced RSS compared to the main model and achieves the lowest AIC. When addding the age:smoker interaction to model 3, there was not a significant change in the RSS compared to model 3 and the AIC worsened by increasing to 3983.1.
+As shown in table 1 summarizing the result of model comparison, model 3 where bmi:smoker was added to the main model, has a reduced RSS compared to the main model and achieves the lowest AIC. When adding the age:smoker interaction to model 3, there was not a significant change in the RSS compared to model 3 and the AIC worsened by increasing to 3983.1. Running an ANOVA test on model 3 and model 4 also results in a p-value of 0.592, which indicates that the bmi:smoker interaction does not provide a statistically significant improvement over model 3, and the term should not be included. 
 
 Then, starting from model 3, we applied bidirectional stepwise selection on the model. This removed children, region, and sex from the model since removing them lowered the AIC. 
 
@@ -177,5 +180,32 @@ This leaves us with a final model of
 $$
 Y_i = \beta_0 + \beta_1 Age_i + \beta_2 BMI_i + \beta_3 Smoker_i + \beta_4 (BMI_i \cdot Smoker_i) + \epsilon_i \
 $$
+We include age, bmi, smoking status, and the interaction between smoking status and bmi. Since smoking status can only hold values of 0 or 1, it allows us to adjust the model more specifically depending on whether an individual is a smoker or not. Depending on the smoking status of a person, the relationship will be different between their medical charges and their bmi. 
 
-## WE JUST NEED TO ADD MORE EXPLINATION FOR THE FINAL MODEL, MODEL FIT, THE ACTURIAL INTERPRETATION, AND THE NEW CUSTOMER PREDICTION
+## WE JUST NEED TO ADD MORE EXPLANATION FOR THE FINAL MODEL, MODEL FIT, THE ACTURIAL INTERPRETATION, AND THE NEW CUSTOMER PREDICTION
+
+# Model fit and diagnostics
+```{r}
+par(mfrow=c(2,2))
+plot(mFinal)
+```
+From these plots, we notice that the residuals vs. the fitted values do not have an entirely random distribution around 0. At the lower numbers for charges, there are many points that lie on/near the line, and as the charges increase the residuals become more spread out.
+
+The Q-Q plot indicates that there is a potential violation of our assumption of normality of the residuals, as there is a pretty strong deviation from the line in the upper tail. This suggests that our final model may underestimate values for someone with high medical charges for different reasons than age/bmi/smoking.  
+
+# Interpretation of results
+
+# Actuary question
+
+# Prediction for new customer
+```{r}
+newdata <- data.frame("age"=45, "children"=2,
+"bmi"=33.0, "smoker"=1, "region"="northeast")
+prediction <- predict(mFinal, newdata, interval="confidence")
+```
+
+
+
+
+
+
