@@ -32,7 +32,6 @@ Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
 ```
 
-<<<<<<< HEAD
 ```{r  error=FALSE, fig.height=4.5, fig.width=6, echo=FALSE, fig.cap="Scatterplot matrix of subset of policyholder factors."} 
 ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
@@ -54,15 +53,13 @@ boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD
 boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)", main = "Charges by Region", names = c("NE", "NW", "SE", "SW"), cex.axis = .8)
 
 ```
-<<<<<<< HEAD
+
 Figures 2 & 3: Figure 2 shows a boxplot between Charges and Sex. Figure 3 shows a boxplot between Charges and Region
 
 Figure 2: Side by side boxplots of medical charges by sex (left) and region (right).
->>>>>>> 23d788f2d53205cd65812b275c5a5c86292e9b76
 
 As for sex and region, there is a fairly even distribution within the sample with 101 females and 99 males, and 48 in northeast, 55 in northwest, 55 in southeast, and 42 in southwest. There are similar distribution of medical charges across each subgroup, therefore they do not appear to be significant contributors to the model strictly based on the visualizations.
 
-<<<<<<< HEAD
 ```{r echo = FALSE, warning=FALSE, message=FALSE, fig.width=6, fig,height=3, fig.cap="Boxplot comparison of medical charges against smoking status."}
 
 ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c("No", "Yes"))))+
@@ -80,7 +77,6 @@ Figure 3: shows a boxplot between medical charges and smoking status.
 
 There are 157 non-smokers who were included in the dataset, and only 43 smokers. So there is not an even distribution. The plot shows that the mean medical charges for smokers was much higher, and the standard deviation was also greater (which could be because there were many less smokers than non-smokers). The difference in means is around 27,500 dollars in medical charges. 
 
-<<<<<<< HEAD
 ```{r echo = FALSE, warning=FALSE, message=FALSE, fig.height=3, fig.width=6, fig.cap="Scatterplot of medical charges against age, grouped by smoking status."}
 
 ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
