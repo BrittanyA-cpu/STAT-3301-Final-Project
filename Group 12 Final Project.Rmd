@@ -112,7 +112,7 @@ There is a very noticeable difference between the slope of each of the trend lin
 
 # Model Selection
 
-```{r}
+```{r echo=FALSE, message = FALSE, results='hide'}
 ## TEMPORARY TRYING TO FIGURE OUT WHAT TO DO
 m <- lm(charges ~ age + sex + bmi + children + smoker + region, data = Group12)
 
@@ -154,3 +154,26 @@ final <- step(m3, direction = "both")
 ## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and it includes less factors 
 ```
 
+To identify a model that predicts medical costs accurately, we evaluated four candidate linear regression models using F-tests and  Akaike information criterion (AIC). Since our data exploration plots suggested that the effect of smoking likely depends on age or BMI, we started with a main-effects model containing all six predictions, that being age, sex, bmi, children, smoker, and region. Once we set up the main model we tested adding the age:smoker interaction, the bmi:smoker interaction, and both interactions together to the model. 
+
+*Table 1: *Comparison of regression models using RSS, degrees of freedom, and AIC.
+
+|Model | Included terms | Residual df | RSS | AIC |
+| :------: | :--------------:| :------:| :------:|:------:|
+| Model 1 | Main effects only| 191  | 7129645454 | 4065.4 |
+| Model 2 | Main effects + age:smoker| 190 | 6798889361 | 4057.9 |
+| Model 3 | Main effects + bmi:smoker| 190 | 4637863157 | 3981.4 |
+| Model 4 | Main effects + age:smoker + bmi:smoker| 189 | 463079990 | 3983.1  |
+
+As shown in table 1 summarizing the result of model comparison, model 3 where bmi:smoker was added to the main model, has a reduced RSS compared to the main model and achieves the lowest AIC. When addding the age:smoker interaction to model 3, there was not a significant change in the RSS compared to model 3 and the AIC worsened by increasing to 3983.1.
+
+Then, starting from model 3, we applied bidirectional stepwise selection on the model. This removed children, region, and sex from the model since removing them lowered the AIC. 
+
+## HAVE TO ADD MORE TO THIS ^^^
+
+
+This leaves us with a final model of 
+
+$$
+Y_i = \beta_0 + \beta_1 Age_i + \beta_2 BMI_i + \beta_3 Smoker_i + \beta_4 (BMI_i \cdot Smoker_i) + \epsilon_i \
+$$
