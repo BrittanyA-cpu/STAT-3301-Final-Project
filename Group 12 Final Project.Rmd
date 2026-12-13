@@ -14,17 +14,13 @@ library(dplyr)
 library(readxl)
 library(GGally)
 
-Group12 <- read_excel("C:/Users/britt/Downloads/Group12.xlsx")
-Group12 <- read_excel("/Users/parkersmacbook/Downloads/Group12.xlsx")
-Group12 <- read_excel("C:/Users/ayaan/OneDrive/Documents/STAT3301/Group12.xlsx")
-
-head(Group12)
+Group12 <- read_excel("Group12.xlsx")
+#head(Group12)
 # statistics of each covariate
-summary(Group12)
+#summary(Group12)
 # number of observations and variables
-dim(Group12)
+#dim(Group12)
 ```
-Our data consists of 200 insurance customers across four U.S. regions. Before building a regression model to determine which factors affect medical costs for policyholders, we must first explore the data to analyze individual variable distribution and to see how these factors relate to one another. In this analysis, the response variable is charges, which measures the charges paid on the policy in the previous year. The factors in the data consist of policy ID (Index), age of the primary policyholder (years), sex of the primary policy holder (male/female), primary policyholder's BMI (BMI), number of children under the policy (children), whether the policyholder is a smoker (yes/no), and the region the policy holder lives in (southwest, southeast, northwest, northeast).
 
 ```{r echo = FALSE, warning=FALSE, message=FALSE}
 Group12$sex <- as.factor(Group12$sex)
@@ -32,7 +28,10 @@ Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
 ```
 
-```{r  error=FALSE, fig.height=4.5, fig.width=6, echo=FALSE, fig.cap="Scatterplot matrix of subset of policyholder factors."} 
+Our data consists of 200 insurance customers across four U.S. regions. Before building a regression model to determine which factors affect medical costs for policyholders, we must first explore the data to analyze individual variable distribution and to see how these factors relate to one another. In this analysis, the response variable is charges, which measures the charges paid on the policy in the previous year. The factors in the data consist of policy ID (Index), age of the primary policyholder (years), sex of the primary policy holder (male/female), primary policyholder's BMI (BMI), number of children under the policy (children), whether the policyholder is a smoker (yes/no), and the region the policy holder lives in (southwest, southeast, northwest, northeast).
+
+
+```{r  error=FALSE, fig.height=4, fig.width=6, echo=FALSE} 
 ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
 ```
@@ -53,8 +52,6 @@ boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD
 boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)", main = "Charges by Region", names = c("NE", "NW", "SE", "SW"), cex.axis = .8)
 
 ```
-
-Figures 2 & 3: Figure 2 shows a boxplot between Charges and Sex. Figure 3 shows a boxplot between Charges and Region
 
 Figure 2: Side by side boxplots of medical charges by sex (left) and region (right).
 
