@@ -177,3 +177,5 @@ This leaves us with a final model of
 $$
 Y_i = \beta_0 + \beta_1 Age_i + \beta_2 BMI_i + \beta_3 Smoker_i + \beta_4 (BMI_i \cdot Smoker_i) + \epsilon_i \
 $$
+
+## WE JUST NEED TO ADD MORE EXPLINATION FOR THE FINAL MODEL, MODEL FIT, THE ACTURIAL INTERPRETATION, AND THE NEW CUSTOMER PREDICTION
