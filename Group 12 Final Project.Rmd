@@ -174,15 +174,15 @@ We include age, BMI, smoking status, and the interaction between BMI and smoking
 This interaction is important to the model as it considers the differences in how BMI affects medical charges for smokers and non-smokers. For non-smokers, the effect of BMI is sufficiently represented by the BMI coefficient, whereas for smokers, is it represented by the inclusion of the interaction coefficient. This accounts for the higher medical charges observed among smokers as their BMI increases and prevents the assumption that BMI has the same effect on every policyholder. Furthermore, although the interaction between age and smoking status may have added unnecessary complexity to the model, our exploratory data analysis did show a main effect of age on medical charges regardless of smoking status. Therefore, the term contributes significantly to the model, which is expected, as older individuals may generally require more medical care.
 
 # Model fit and diagnostics
-```{r, echo=FALSE, fig.height = 4, fig.width= 6}
-par(mfrow=c(2,2))
+```{r, echo=FALSE, fig.height = 3.8, fig.width= 6}
+par(mfrow=c(2,2), mar = c(3.8, 3.8, 2, 1), oma = c(0,0,0,0))
 plot(mFinal)
 ```
 
 From these plots, we notice that the residuals vs. the fitted values do not have an entirely random distribution around 0. At the lower numbers for charges, there are many points that lie on/near the line, and as the charges increase the residuals become more spread out.
 
 The Q-Q plot indicates that there is a potential violation of our assumption of normality of the residuals, as there is a pretty strong deviation from the line in the upper tail. This suggests that our final model may underestimate values for someone with high medical charges for different reasons than age/bmi/smoking.  
-```{r, echo=FALSE}
+```{r, echo=FALSE, include=FALSE}
 summary(mFinal)
 ```
 
