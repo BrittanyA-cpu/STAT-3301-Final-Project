@@ -227,7 +227,7 @@ The regression and predictive models we derived depict the effects of age, BMI, 
 # Set predictors as factors
 Group12$sex <- as.factor(Group12$sex)
 Group12$region <- as.factor(Group12$region)
-Group12$smoker <- ifelse(Group12$smoker=="yes", 1, 0)
+Group12$smoker <- ifelse(Group12$smoker=="yes" | Group12$smoker == 1, 1, 0)
 # Pairwise plots
 ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
