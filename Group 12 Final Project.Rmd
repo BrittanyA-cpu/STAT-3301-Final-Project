@@ -205,9 +205,7 @@ newdata <- data.frame("age"=45, "children"=2,
 prediction <- predict(mFinal, newdata, interval="confidence")
 prediction
 ```
-Using our regression model, we predict that a new customer with characteristics: age 45, sex male, 2 children, BMI 33.0, smoker, in the northeast region, would be charged \$37,121.65.
-
-The lower and upper bounds of the result provide the interval that may contain the actual charge for a customer with these characteristics.
+Using our regression model, we predict that a new customer with characteristics: age 45, sex male, 2 children, BMI 33.0, smoker, in the northeast region, would be charged \$37,121.65, with a 95% prediction interval from \$35,518.70 to \$38,724.59, which represents our estimate of uncertainty for predicting a charge. This interval may contain the actual charge for a customer with these characteristics.
 
 To further support the regression model regarding the justification for higher premiums for smokers, we ran the predictive model using the same customer characteristics, although assuming a non-smoker status:
 
@@ -221,18 +219,20 @@ According to the prediction model, this individual would be expected to have \$1
 
 The regression and predictive models we derived depict the effects of age, BMI, and smoking status on medical expenses and support the evidence that they are significant to consider when estimating medical expenses for policyholders, with an emphasis on the impact of smoking on health.
 
+\newpage
+
 # Appendix
 
 ```{r, echo=TRUE, results='hide', message=FALSE, warning=FALSE, eval=FALSE}
-# Set predictors as factors
+## Set predictors as factors
 Group12$sex <- as.factor(Group12$sex)
 Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes" | Group12$smoker == 1, 1, 0)
-# Pairwise plots
+## Pairwise plots
 ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"),
         progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
-# Boxplots
+## Boxplots
 par(mfrow = c(1,2), mar = c(6, 4, 3, 1))
 boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD)",
         main = "Charges by Sex", col = c("pink", "lightblue"))
@@ -248,7 +248,7 @@ ggplot(Group12, aes(x=factor(smoker), y=charges,
     y="Medical Charges",
     title="Medical Charges vs Smoking Status",
     fill="Smoking Status")
-# Scatterplots
+## Scatterplots
 ggplot(data=Group12, aes(x=age, y=charges,
                          col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
@@ -279,52 +279,52 @@ ggplot(data=Group12, aes(x=bmi, y=charges,
     y="Medical Charges",
     col="Smoker",
     title="Medical Charges vs. BMI by Smoking Status")
-# Model Selection
+## Model Selection
 m <- lm(charges ~ age + sex + bmi + children + smoker + region, data = Group12)
 m2 <- lm(charges ~ age + sex + bmi + children + smoker + region + age:smoker,
          data = Group12)
-## Smoking and age appeared to have a relationship, older smokers paid more
-## relative to older non-smokers
+# Smoking and age appeared to have a relationship, older smokers paid more
+# relative to older non-smokers
 m3 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker,
          data = Group12)
-## BMI and smoking appeared to have a relationship, there was a great difference
-## in medical charges by smoking status at the same BMI
+# BMI and smoking appeared to have a relationship, there was a great difference
+# in medical charges by smoking status at the same BMI
 m4 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker + age:smoker,
          data = Group12)
-# Model with both interactions
-## Compare full model with age:smoker interaction
+## Model with both interactions
+# Compare full model with age:smoker interaction
 anova(m, m2)
-## Compare full model with bmi:smoker interaction
+# Compare full model with bmi:smoker interaction
 anova(m, m3)
-## m3, the model including the bmi:smoker interaction greatly reduces the RSS
-## over the original model
-# Compare full model with the model including both interactions
+# m3, the model including the bmi:smoker interaction greatly reduces the RSS
+# over the original model
+## Compare full model with the model including both interactions
 anova(m, m4)
-## Compare m2 with the model including both interactions
+# Compare m2 with the model including both interactions
 anova(m2, m4)
-## Compare m2 with the model including both interactions
+# Compare m2 with the model including both interactions
 anova(m3, m4)
 AIC(m)
 AIC(m2)
 AIC(m3)
 AIC(m4)
-## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity,
-## so m3 should be a good model to start with. 
+# m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity,
+# so m3 should be a good model to start with. 
 final <- step(m3, direction = "both")
-## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and
-## it includes less factors
+# charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and
+# it includes less factors
 mFinal <- lm(charges ~ age+bmi+smoker+bmi:smoker, data=Group12)
-# Model Fit & Diagnostics
+## Model Fit & Diagnostics
 par(mfrow=c(2,2))
 plot(mFinal)
-# Summary
+## Summary
 summary(mFinal)
-# Prediction
+## Prediction
 newdata <- data.frame("age"=45, "children"=2,
 "bmi"=33.0, "smoker"=1, "region"="northeast")
-prediction <- predict(mFinal, newdata, interval="confidence")
+prediction <- predict(mFinal, newdata, interval="prediction")
 prediction
-# Prediction.2
+## Prediction.2
 newdata2 <- data.frame("age"=45, "children"=2,
 "bmi"=33.0, "smoker"=0, "region"="northeast")
 prediction2 <- predict(mFinal, newdata2, interval="prediction")
