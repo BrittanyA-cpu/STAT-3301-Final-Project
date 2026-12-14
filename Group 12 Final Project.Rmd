@@ -202,10 +202,10 @@ Based on this evidence, increased premiums for smokers may be supported by the d
 ```{r, echo=FALSE}
 newdata <- data.frame("age"=45, "children"=2,
 "bmi"=33.0, "smoker"=1, "region"="northeast")
-prediction <- predict(mFinal, newdata, interval="confidence")
+prediction <- predict(mFinal, newdata, interval="prediction")
 prediction
 ```
-Using our regression model, we predict that a new customer with characteristics: age 45, sex male, 2 children, BMI 33.0, smoker, in the northeast region, would be charged \$37,121.65, with a 95% prediction interval from \$35,518.70 to \$38,724.59, which represents our estimate of uncertainty for predicting a charge. This interval may contain the actual charge for a customer with these characteristics.
+Using our regression model, we predict that a new customer with characteristics: age 45, sex male, 2 children, BMI 33.0, smoker, in the northeast region, would be charged \$37,121.65, with a 95% prediction interval from \$27,213.75 to \$47,029.54, which represents our estimate of uncertainty for predicting a charge. This interval may contain the actual charge for a customer with these characteristics.
 
 To further support the regression model regarding the justification for higher premiums for smokers, we ran the predictive model using the same customer characteristics, although assuming a non-smoker status:
 
