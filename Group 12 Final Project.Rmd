@@ -24,7 +24,7 @@ Group12$sex <- as.factor(Group12$sex)
 Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes" | Group12$smoker == 1, 1, 0)
 ```
-## Introduction
+
 Our data consists of 200 insurance customers across four U.S. regions. Before building a regression model to determine which factors affect medical costs for policyholders, we must first explore the data to analyze individual variable distribution and to see how these factors relate to one another. In this analysis, the response variable is charges, which measures the charges paid on the policy in the previous year. The factors in the data consist of policy ID (Index), age of the primary policyholder (years), sex of the primary policy holder (male/female), primary policyholder's BMI (BMI), number of children under the policy (children), whether the policyholder is a smoker (yes/no), and the region the policy holder lives in (southwest, southeast, northwest, northeast).
 
 ```{r  error=FALSE, fig.height=3.5, fig.width=6, echo=FALSE, fig.cap="Matrix of pairwise relationships between select covariates."} 
