@@ -219,6 +219,7 @@ According to the prediction model, this individual would be expected to have \$1
 
 The regression and predictive models we derived depict the effects of age, BMI, and smoking status on medical expenses and support the evidence that they are significant to consider when estimating medical expenses for policyholders, with an emphasis on the impact of smoking on health.
 
+\newpage
 
 # Appendix
 
