@@ -60,7 +60,7 @@ ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c(
   )
 ```
 
-There are 157 non-smokers who were included in the dataset, compared to only 43 smokers, indicating an uneven distribution between the two groups. The plot shows that the mean medical charges for smokers was much higher, and the standard deviation was also greater, potentially due to the smaller sample size of smokers. The difference in means is around \$27,500 in medical charges. 
+There are 157 non-smokers who were included in the dataset, compared to only 43 smokers, indicating an uneven distribution between the two groups. The plot shows that the median medical charges for smokers was much higher, and the interquartile range was also greater, potentially due to the smaller sample size of smokers. The difference in means is around \$27,500 in medical charges. 
 
 ```{r echo = FALSE, warning=FALSE, message=FALSE, fig.height=2.7, fig.width=6, fig.cap="Scatterplot of medical charges against age, grouped by smoking status."}
 
