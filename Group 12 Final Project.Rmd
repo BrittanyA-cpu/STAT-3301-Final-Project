@@ -195,7 +195,7 @@ The smoking coefficient can be easily interpreted by isolating $-22796.45(Smoker
 
 Overall, the summary results provide evidence of a strong positive association between age and medical charges regardless of other factors. It also suggests less evidence of a BMI main effect on medical charges for non-smokers, however, the bmi:smoker interaction appears statistically significant.
 
-# Actuary question
+# Key question
 Based on this evidence, increased premiums for smokers may be supported by the data. The medical charges from the prior year provide evidence that smoking status has a statistically significant relationship with medical charges. The interaction between BMI and smoking status has a coefficient of 1,508.34, suggesting that medical charges have historically increased more with BMI for smokers than for non-smokers. The variables included in the model point toward higher medical expenses for smokers compared to non-smokers, which could support higher premiums. However, the data this model is based on only consists of 200 observations from one year and considers a limited number of factors. Thus, while the regression model suggests a positive association between smoking status and higher medical charges, ultimately, higher premiums could only be justified with a larger sample size spanning more years, as well as a more comprehensive dataset including other health factors, anticipated medical expenses, or additional evidence that smokers require more medical care and therefore generate higher costs for insurance companies.
 
 # Prediction for new customer
@@ -229,13 +229,18 @@ Group12$sex <- as.factor(Group12$sex)
 Group12$region <- as.factor(Group12$region)
 Group12$smoker <- ifelse(Group12$smoker=="yes" | Group12$smoker == 1, 1, 0)
 # Pairwise plots
-ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"), progress = FALSE) +
+ggpairs(Group12, columns = c("age", "bmi", "children", "smoker", "charges"),
+        progress = FALSE) +
   theme(axis.text.x = element_text(angle = 45))
 # Boxplots
 par(mfrow = c(1,2), mar = c(6, 4, 3, 1))
-boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD)", main = "Charges by Sex", col = c("pink", "lightblue"))
-boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)", main = "Charges by Region", names = c("NE", "NW", "SE", "SW"), cex.axis = .8)
-ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c("No", "Yes"))))+
+boxplot(charges ~ sex, data= Group12, xlab = "Sex", ylab = "Medical Charges (USD)",
+        main = "Charges by Sex", col = c("pink", "lightblue"))
+boxplot(charges ~ region, data = Group12, xlab = "Region", ylab = "Medical Charges (USD)",
+        main = "Charges by Region", names = c("NE", "NW", "SE", "SW"),
+        cex.axis = .8)
+ggplot(Group12, aes(x=factor(smoker), y=charges,
+                    fill=factor(smoker,labels = c("No", "Yes"))))+
   geom_boxplot() +
   scale_fill_manual(values=c("steelblue", "tan"))+
   labs(
@@ -244,7 +249,8 @@ ggplot(Group12, aes(x=factor(smoker), y=charges, fill=factor(smoker, labels = c(
     title="Medical Charges vs Smoking Status",
     fill="Smoking Status")
 # Scatterplots
-ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
+ggplot(data=Group12, aes(x=age, y=charges,
+                         col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
   geom_smooth(data=subset(Group12, smoker==0), 
               method="lm", se=F,
@@ -258,7 +264,8 @@ ggplot(data=Group12, aes(x=age, y=charges, col=factor(smoker, labels = c("No", "
     y="Medical Charges",
     col="Smoker",
     title="Medical Charges vs. Age by Smoking Status")
-ggplot(data=Group12, aes(x=bmi, y=charges, col=factor(smoker, labels = c("No", "Yes"))))+
+ggplot(data=Group12, aes(x=bmi, y=charges,
+                         col=factor(smoker, labels = c("No", "Yes"))))+
   geom_point() +
   geom_smooth(data=subset(Group12, smoker==0), 
               method="lm", se=F,
@@ -274,17 +281,23 @@ ggplot(data=Group12, aes(x=bmi, y=charges, col=factor(smoker, labels = c("No", "
     title="Medical Charges vs. BMI by Smoking Status")
 # Model Selection
 m <- lm(charges ~ age + sex + bmi + children + smoker + region, data = Group12)
-m2 <- lm(charges ~ age + sex + bmi + children + smoker + region + age:smoker, data = Group12)
-## Smoking and age appeared to have a relationship, older smokers paid more relative to older non-smokers
-m3 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker, data = Group12)
-## BMI and smoking appeared to have a relationship, there was a great difference in medical charges by smoking status at the same BMI
-m4 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker + age:smoker, data = Group12)
+m2 <- lm(charges ~ age + sex + bmi + children + smoker + region + age:smoker,
+         data = Group12)
+## Smoking and age appeared to have a relationship, older smokers paid more
+## relative to older non-smokers
+m3 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker,
+         data = Group12)
+## BMI and smoking appeared to have a relationship, there was a great difference
+## in medical charges by smoking status at the same BMI
+m4 <- lm(charges ~ age + sex + bmi + children + smoker + region + bmi:smoker + age:smoker,
+         data = Group12)
 # Model with both interactions
 ## Compare full model with age:smoker interaction
 anova(m, m2)
 ## Compare full model with bmi:smoker interaction
 anova(m, m3)
-## m3, the model including the bmi:smoker interaction greatly reduces the RSS over the original model
+## m3, the model including the bmi:smoker interaction greatly reduces the RSS
+## over the original model
 # Compare full model with the model including both interactions
 anova(m, m4)
 ## Compare m2 with the model including both interactions
@@ -295,9 +308,11 @@ AIC(m)
 AIC(m2)
 AIC(m3)
 AIC(m4)
-## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity, so m3 should be a good model to start with. 
+## m3 has the lowest AIC, and has a very similar RSS to m4 with less complexity,
+## so m3 should be a good model to start with. 
 final <- step(m3, direction = "both")
-## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and it includes less factors
+## charges ~ age + bmi + smoker + bmi:smoker appears to give the lowest AIC, and
+## it includes less factors
 mFinal <- lm(charges ~ age+bmi+smoker+bmi:smoker, data=Group12)
 # Model Fit & Diagnostics
 par(mfrow=c(2,2))
